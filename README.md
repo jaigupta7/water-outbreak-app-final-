@@ -1,93 +1,49 @@
-# 💧 Swastya Alert – Water Outbreak Prediction System
+# 🛡 Swasthya Alert: Water-Borne Disease Outbreak Prediction
 
-Swastya Alert is an AI-powered system that predicts **water contamination and potential disease outbreaks** in a region using machine learning.  
-The project aims to support early-warning systems to protect public health and reduce the spread of water-borne diseases.
+A Streamlit web app that predicts whether a region is at **high or low risk of a water-borne disease (typhoid) outbreak**, using a trained **Random Forest** classifier on water-quality, health and socio-economic indicators.
 
----
+## What it does
+- Web form with 22 inputs grouped in three columns
+- Sends them to the trained model (`typhoid_rf_model.pkl`)
+- Shows **HIGH RISK: outbreak likely** (class 1) or **LOW RISK** (class 0)
 
-## 📌 Project Overview
+## Input features (22)
+- **Water quality:** contaminant level (ppm), pH, turbidity (NTU), dissolved oxygen (mg/L), nitrate, lead concentration, bacteria count
+- **Water access & treatment:** clean water access %, treatment method (boiling / chlorination / filtration / unknown, one-hot encoded)
+- **Health:** diarrhea cases, cholera cases, infant mortality
+- **Socio-economic & environment:** year, GDP per capita, healthcare access index, urbanization %, sanitation coverage %, rainfall (mm), temperature (°C), population density
 
-Access to clean water is essential for community health, but contamination often goes unnoticed until diseases spread.  
-Traditional monitoring is slow, manual, and reactive.
+## Model
+Read from the saved model file:
+- scikit-learn `RandomForestClassifier`
+- 300 trees, Gini criterion, no max depth
+- Trained on the same 22 features, in the order used by `app.py`
 
-**Swastya Alert provides a proactive solution** by analyzing water quality data and predicting outbreak risks in advance.
+## Dataset
+- Tabular dataset of water-quality and water-borne disease records (region and year level)
+- _TODO (Jai): add dataset name / source link_
 
----
+## Results
+- _TODO (Jai): add test accuracy / precision / recall / F1 from the training notebook_
 
-## ✅ Key Features
-
-- Predicts probability of **water-borne disease outbreaks**
-- Monitors water quality parameters in real-time or batch input
-- Machine learning–based risk classification
-- Data preprocessing and correlation analysis
-- Visual dashboards (graphs, heatmaps, trend analysis)
-- Scalable for rural & urban water networks
-
----
-
-## 🧪 Parameters Used
-
-Common water quality indicators include:
-
-- pH level  
-- Turbidity  
-- Temperature  
-- Total Dissolved Solids (TDS)  
-- Dissolved Oxygen (DO)  
-- Conductivity  
-- Biological contamination indicators (if available)
-
-> You can add or modify based on your dataset.
-
----
-
-## 🧠 Machine Learning Model
-
-- Supervised learning-based prediction
-- Algorithms used (example):
-  - Random Forest / XGBoost / SVM
-- Steps included:
-  - Data cleaning & handling missing values
-  - Feature scaling & encoding
-  - Train-test split
-  - Model evaluation
-
-**Evaluation Metrics:**
-- Accuracy
-- Precision
-- Recall
-- F1-Score
-- Confusion Matrix
-
----
-
-## 📂 Dataset
-
-- Collected from water quality records / public health sources
-- Includes:
-  - Water parameter readings
-  - Region/location data
-  - Historical disease outbreak cases
-
-> Dataset is not included due to sensitivity (add link if available).
-
----
-
-## 🛠 Tech Stack
-
-- Python
-- Pandas, NumPy
-- Scikit-learn
-- Matplotlib / Seaborn
-- (Optional) Flask / FastAPI for API
-- (Optional) Streamlit for UI
-
----
-
-## 🚀 Installation & Setup
-
+## How to run
 ```bash
-git clone https://github.com/your-username/swastya-alert.git
-cd swastya-alert
-
+git clone https://github.com/jaigupta7/water-outbreak-app-final-.git
+cd water-outbreak-app-final-
 pip install -r requirements.txt
+streamlit run app.py
+```
+Opens at http://localhost:8501
+
+## Tech stack
+Python · scikit-learn (Random Forest) · pandas · NumPy · joblib · Streamlit
+
+## Files
+- `app.py`: Streamlit UI and prediction logic
+- `typhoid_rf_model.pkl`: trained Random Forest model
+- `requirements.txt`: Python dependencies
+
+## Related
+- LSTM version of this project: [water-outbreak-app](https://github.com/jaigupta7/water-outbreak-app)
+
+> Academic project for early-warning research. Not a public-health decision tool.

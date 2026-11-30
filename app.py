@@ -8,15 +8,7 @@ import joblib
 def load_model():
     return joblib.load("typhoid_rf_model.pkl") 
 
-try:
-    model = load_model()
-except:
-    # Fallback for testing if file is missing
-    class MockModel:
-        def predict(self, data): return [0] 
-    model = MockModel()
-    # st.error("Model file 'typhoid_rf_model.pkl' not found. Please upload it.")
-    # st.stop()
+model = load_model()
 
 # --- UI Title & Header ---
 st.set_page_config(page_title="Swasthya Alert", layout="wide")
