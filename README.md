@@ -20,11 +20,7 @@ Read from the saved model file:
 - Trained on the same 22 features, in the order used by `app.py`
 
 ## Dataset
-- Tabular dataset of water-quality and water-borne disease records (region and year level)
-- _TODO (Jai): add dataset name / source link_
-
-## Results
-- _TODO (Jai): add test accuracy / precision / recall / F1 from the training notebook_
+- Tabular records combining water quality, disease cases and socio-economic data by year (see the 22 features above). The dataset itself is not included in this repo.
 
 ## How to run
 ```bash
